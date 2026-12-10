@@ -11,8 +11,8 @@
 <meta property="og:title" content="Coxstaa Community – Campeonatos de Just Volleyball">
 <meta property="og:description" content="Campeonatos de 1v1 a 6v6 valendo prêmio no Pix. Chave ao vivo e campeões.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="app.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 <a class="pular" href="#campeonatos">Pular para os campeonatos</a>
@@ -37,8 +37,8 @@
 <main id="inicio">
   <section class="hero">
     <div class="hero-texto">
-      <p class="selo"><span class="ponto"></span>JUST VOLLEYBALL · DE 1v1 A 6v6</p>
-      <h1>Bote a dupla<br>na quadra e<br><span>leve o Pix.</span></h1>
+      <p class="selo"><span class="ponto"></span>CAMPEONATOS · DE 1v1 A 6v6</p>
+      <h1>Monte o time,<br>vença a chave,<br><span>leve o Pix.</span></h1>
       <p class="sub">Campeonatos com chave sorteada, partidas no mesmo dia e prêmio pago no Pix. Acompanhe tudo por aqui. A inscrição é feita no nosso Discord.</p>
       <div class="acoes">
         <a class="btn btn-primario" href="#campeonatos">Ver campeonatos</a>
@@ -51,12 +51,39 @@
       </dl>
     </div>
     <div class="hero-arte" aria-hidden="true">
-      <div class="quadra">
-        <div class="linha-meio"></div>
-        <div class="rede"></div>
-        <div class="sombra"></div>
-        <div class="bola-grande"></div>
-      </div>
+      <svg class="chave-arte" viewBox="0 0 520 420" role="presentation">
+        <defs>
+          <linearGradient id="g-linha" x1="0" x2="1">
+            <stop offset="0" stop-color="#5865f2" stop-opacity=".2"/>
+            <stop offset="1" stop-color="#ff6a1a"/>
+          </linearGradient>
+          <linearGradient id="g-final" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffd23f"/>
+            <stop offset="1" stop-color="#ff6a1a"/>
+          </linearGradient>
+        </defs>
+        <g class="linhas" fill="none" stroke="url(#g-linha)" stroke-width="3" stroke-linecap="round">
+          <path d="M130 55 H165 V105 H200"/><path d="M130 155 H165 V105"/>
+          <path d="M130 265 H165 V315 H200"/><path d="M130 365 H165 V315"/>
+          <path d="M290 105 H320 V210 H350"/><path d="M290 315 H320 V210"/>
+        </g>
+        <g class="slots">
+          <rect x="20" y="35" width="110" height="40" rx="10"/><rect x="20" y="135" width="110" height="40" rx="10"/>
+          <rect x="20" y="245" width="110" height="40" rx="10"/><rect x="20" y="345" width="110" height="40" rx="10"/>
+          <rect x="200" y="85" width="90" height="40" rx="10"/><rect x="200" y="295" width="90" height="40" rx="10"/>
+        </g>
+        <g class="tracos">
+          <rect x="34" y="51" width="60" height="8" rx="4"/><rect x="34" y="151" width="44" height="8" rx="4"/>
+          <rect x="34" y="261" width="52" height="8" rx="4"/><rect x="34" y="361" width="66" height="8" rx="4"/>
+          <rect x="214" y="101" width="50" height="8" rx="4"/><rect x="214" y="311" width="40" height="8" rx="4"/>
+        </g>
+        <g class="final">
+          <circle cx="430" cy="210" r="78" class="aura"/>
+          <circle cx="430" cy="210" r="62" fill="url(#g-final)"/>
+          <path d="M398 188 l12 14 l20 -26 l20 26 l12 -14 l-6 40 h-52 z" fill="#1b0b00" opacity=".85"/>
+          <rect x="404" y="234" width="52" height="8" rx="4" fill="#1b0b00" opacity=".85"/>
+        </g>
+      </svg>
     </div>
   </section>
 
@@ -155,7 +182,7 @@
     <a class="marca pequena" href="#inicio"><img src="icon.svg" alt="" width="24" height="24"><span>COXSTAA <em>COMMUNITY</em></span></a>
     <p>Horários de Brasília · <span id="atualizado"></span></p>
   </div>
-  <p class="legal">A Coxstaa Community não tem relação oficial com os criadores do just volleyball.</p>
+  <p class="legal">© 2026 Coxstaa Community. Todos os direitos reservados.<br>Campeonatos de just volleyball. A Coxstaa Community não tem relação oficial com os criadores do jogo.</p>
 </footer>
 </body>
 </html>
