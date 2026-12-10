@@ -59,10 +59,17 @@
     return t.m + "min";
   }
 
-  function brl(v) {
-    const n = Number(v) || 0;
+  function reais(n) {
+    return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  }
+
+  function brl(c) {
+    const n = Number(c.taxa) || 0;
+    const tam = Number(c.tam) || 2;
     if (n <= 0) return "Grátis";
-    return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) + " por time";
+    if (tam <= 1) return reais(n) + " por jogador";
+    const quem = { 2: "dupla", 3: "trio" }[tam] || "time";
+    return reais(n) + " por " + quem + " · " + reais(n / tam) + " por jogador";
   }
 
   function info(lista, rotulo, valor) {
@@ -131,7 +138,7 @@
     esq.append(pills(c), el("h3", null, c.nome));
     esq.append(el("div", "rotulo", "Prêmio"), el("div", "premio-grande", c.premio || "—"));
     const dl = el("dl", "infos");
-    info(dl, "Inscrição", brl(c.taxa));
+    info(dl, "Inscrição", brl(c));
     info(dl, "Formato", "Mata-mata · MD" + c.md + " · final MD" + c.md_final);
     info(dl, "Inscrições", fmt(c.abre) + " até " + fmt(c.fecha));
     info(dl, "Primeira partida", fmt(c.inicio));
@@ -184,7 +191,7 @@
     card.append(pr);
 
     const dl = el("dl", "infos");
-    info(dl, "Inscrição", brl(c.taxa));
+    info(dl, "Inscrição", brl(c));
     info(dl, "Formato", "MD" + c.md + " · final MD" + c.md_final);
     if (c.status === "agendado") info(dl, "Inscrições abrem", fmt(c.abre));
     if (c.status === "inscricoes") info(dl, "Inscrições até", fmt(c.fecha));
