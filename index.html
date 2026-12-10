@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Coxstaa Community – Campeonatos de Just Volleyball</title>
+<meta name="description" content="Campeonatos de Just Volleyball valendo prêmio no Pix. Veja os próximos campeonatos, a chave ao vivo e os campeões.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topo">
+  <div class="marca"><span class="bola" aria-hidden="true"></span>COXSTAA <em>COMMUNITY</em></div>
+  <a class="btn btn-discord" id="link-discord" href="https://discord.gg/Mc5SYcfcFZ" rel="noopener noreferrer" target="_blank">Entrar no Discord</a>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="selo">JUST VOLLEYBALL · 1v1 ATÉ 6v6</p>
+    <h1>Campeonatos valendo <span>prêmio no Pix</span></h1>
+    <p class="sub">Acompanhe os próximos campeonatos, a chave ao vivo e os campeões. A inscrição é feita no nosso Discord.</p>
+  </section>
+
+  <p class="aviso" id="estado" role="status">Carregando campeonatos…</p>
+
+  <section id="sec-andamento" class="secao" hidden>
+    <h2><span class="ao-vivo" aria-hidden="true"></span>Acontecendo agora</h2>
+    <div class="lista" id="lista-andamento"></div>
+  </section>
+
+  <section id="sec-abertos" class="secao" hidden>
+    <h2>Inscrições abertas</h2>
+    <div class="lista" id="lista-abertos"></div>
+  </section>
+
+  <section id="sec-breve" class="secao" hidden>
+    <h2>Em breve</h2>
+    <div class="lista" id="lista-breve"></div>
+  </section>
+
+  <section id="sec-fim" class="secao" hidden>
+    <h2>Campeões</h2>
+    <div class="lista" id="lista-fim"></div>
+  </section>
+
+  <section class="secao como">
+    <h2>Como participar</h2>
+    <ol class="passos">
+      <li><b>Entre no Discord</b> e aceite as regras.</li>
+      <li>No campeonato, clique em <b>Inscrever</b>. Abre um canal privado só seu.</li>
+      <li>Escolha sua dupla ou time e, se for pago, mande o comprovante do Pix.</li>
+      <li>No dia, cada partida tem um tópico privado: combinem a sala, joguem e mandem o print do placar.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Horários de Brasília · <span id="atualizado"></span></p>
+  <p>A Coxstaa Community não tem relação oficial com os criadores do just volleyball.</p>
+</footer>
+</body>
+</html>
