@@ -1,10 +1,27 @@
 {
- "atualizado": "2026-12-10T05:30:00+00:00",
+ "atualizado": "2026-12-10T05:53:05+00:00",
  "convite": "https://discord.gg/Mc5SYcfcFZ",
  "campeonatos": [
-  {"id": 3, "nome": "Campeonato 2v2", "modo": "2v2", "premio": "R$ 50 no Pix", "taxa": 6, "vagas": 32,
-   "inscritos": 0, "times": [], "status": "agendado",
-   "abre": "2026-12-10T19:00:00-03:00", "fecha": "2026-12-18T23:59:00-03:00", "inicio": "2026-12-19T15:00:00-03:00",
-   "md": 3, "md_final": 5, "intervalo": 30, "obs": "", "inscricao": "", "chave": [], "campeao": null}
+  {
+   "id": 3,
+   "nome": "Campeonato 2v2",
+   "modo": "2v2",
+   "premio": "R$ 50 no Pix",
+   "taxa": 6.0,
+   "vagas": 32,
+   "inscritos": 0,
+   "times": [],
+   "status": "agendado",
+   "abre": "2026-12-10T19:00:00-03:00",
+   "fecha": "2026-12-18T23:59:00-03:00",
+   "inicio": "2026-12-19T15:00:00-03:00",
+   "md": 3,
+   "md_final": 5,
+   "intervalo": 30,
+   "obs": "",
+   "inscricao": "https://discord.com/channels/1580391472426000384/1580405175150182420",
+   "chave": [],
+   "campeao": null
+  }
  ]
 }
