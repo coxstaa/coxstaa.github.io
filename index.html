@@ -5,61 +5,157 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070d1a">
 <title>Coxstaa Community – Campeonatos de Just Volleyball</title>
 <meta name="description" content="Campeonatos de Just Volleyball valendo prêmio no Pix. Veja os próximos campeonatos, a chave ao vivo e os campeões.">
+<meta property="og:title" content="Coxstaa Community – Campeonatos de Just Volleyball">
+<meta property="og:description" content="Campeonatos de 1v1 a 6v6 valendo prêmio no Pix. Chave ao vivo e campeões.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
 <body>
-<header class="topo">
-  <div class="marca"><span class="bola" aria-hidden="true"></span>COXSTAA <em>COMMUNITY</em></div>
-  <a class="btn btn-discord" id="link-discord" href="https://discord.gg/Mc5SYcfcFZ" rel="noopener noreferrer" target="_blank">Entrar no Discord</a>
+<a class="pular" href="#campeonatos">Pular para os campeonatos</a>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Coxstaa Community, início">
+    <img src="icon.svg" alt="" width="34" height="34">
+    <span>COXSTAA <em>COMMUNITY</em></span>
+  </a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#campeonatos">Campeonatos</a>
+    <a href="#campeoes">Campeões</a>
+    <a href="#como">Como participar</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="btn btn-discord" data-discord href="https://discord.gg/Mc5SYcfcFZ" rel="noopener noreferrer" target="_blank">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.7a16.8 16.8 0 0 0 5 2.5l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 11 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.7 16.7 0 0 0 5-2.5c.4-4.3-.7-8-2.9-11.4ZM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+    <span>Entrar no Discord</span>
+  </a>
 </header>
 
-<main>
+<main id="inicio">
   <section class="hero">
-    <p class="selo">JUST VOLLEYBALL · 1v1 ATÉ 6v6</p>
-    <h1>Campeonatos valendo <span>prêmio no Pix</span></h1>
-    <p class="sub">Acompanhe os próximos campeonatos, a chave ao vivo e os campeões. A inscrição é feita no nosso Discord.</p>
+    <div class="hero-texto">
+      <p class="selo"><span class="ponto"></span>JUST VOLLEYBALL · DE 1v1 A 6v6</p>
+      <h1>Bote a dupla<br>na quadra e<br><span>leve o Pix.</span></h1>
+      <p class="sub">Campeonatos com chave sorteada, partidas no mesmo dia e prêmio pago no Pix. Acompanhe tudo por aqui. A inscrição é feita no nosso Discord.</p>
+      <div class="acoes">
+        <a class="btn btn-primario" href="#campeonatos">Ver campeonatos</a>
+        <a class="btn btn-vidro" data-discord href="https://discord.gg/Mc5SYcfcFZ" rel="noopener noreferrer" target="_blank">Entrar no Discord</a>
+      </div>
+      <dl class="numeros" id="numeros">
+        <div><dt>Campeonatos</dt><dd id="n-camps">–</dd></div>
+        <div><dt>Times inscritos</dt><dd id="n-times">–</dd></div>
+        <div><dt>Modos</dt><dd>1v1 a 6v6</dd></div>
+      </dl>
+    </div>
+    <div class="hero-arte" aria-hidden="true">
+      <div class="quadra">
+        <div class="linha-meio"></div>
+        <div class="rede"></div>
+        <div class="sombra"></div>
+        <div class="bola-grande"></div>
+      </div>
+    </div>
   </section>
 
-  <p class="aviso" id="estado" role="status">Carregando campeonatos…</p>
+  <section class="destaque-wrap" id="campeonatos" aria-labelledby="titulo-destaque">
+    <h2 class="titulo" id="titulo-destaque"><span>01</span>Próximo campeonato</h2>
+    <p class="aviso" id="estado" role="status">Carregando campeonatos…</p>
+    <div id="destaque"></div>
+  </section>
 
   <section id="sec-andamento" class="secao" hidden>
-    <h2><span class="ao-vivo" aria-hidden="true"></span>Acontecendo agora</h2>
-    <div class="lista" id="lista-andamento"></div>
+    <h2 class="titulo"><span class="ao-vivo" aria-hidden="true"></span>Acontecendo agora</h2>
+    <div class="lista larga" id="lista-andamento"></div>
   </section>
 
   <section id="sec-abertos" class="secao" hidden>
-    <h2>Inscrições abertas</h2>
+    <h2 class="titulo"><span>02</span>Inscrições abertas</h2>
     <div class="lista" id="lista-abertos"></div>
   </section>
 
   <section id="sec-breve" class="secao" hidden>
-    <h2>Em breve</h2>
+    <h2 class="titulo"><span>03</span>Em breve</h2>
     <div class="lista" id="lista-breve"></div>
   </section>
 
-  <section id="sec-fim" class="secao" hidden>
-    <h2>Campeões</h2>
-    <div class="lista" id="lista-fim"></div>
+  <section id="campeoes" class="secao">
+    <h2 class="titulo"><span>04</span>Hall dos campeões</h2>
+    <div class="campeoes" id="lista-fim">
+      <div class="vazio-campeao">
+        <div class="trofeu" aria-hidden="true">🏆</div>
+        <p><b>O primeiro nome ainda não foi escrito.</b><br>O campeão do próximo campeonato aparece aqui.</p>
+      </div>
+    </div>
   </section>
 
-  <section class="secao como">
-    <h2>Como participar</h2>
+  <section id="como" class="secao">
+    <h2 class="titulo"><span>05</span>Como participar</h2>
     <ol class="passos">
-      <li><b>Entre no Discord</b> e aceite as regras.</li>
-      <li>No campeonato, clique em <b>Inscrever</b>. Abre um canal privado só seu.</li>
-      <li>Escolha sua dupla ou time e, se for pago, mande o comprovante do Pix.</li>
-      <li>No dia, cada partida tem um tópico privado: combinem a sala, joguem e mandem o print do placar.</li>
+      <li>
+        <div class="icone" aria-hidden="true">1</div>
+        <h3>Entre no Discord</h3>
+        <p>Aceite as regras do servidor. Lá ficam os avisos de cada campeonato novo.</p>
+      </li>
+      <li>
+        <div class="icone" aria-hidden="true">2</div>
+        <h3>Inscreva seu time</h3>
+        <p>Clique em <b>Inscrever</b>, escolha sua dupla ou time e, se for pago, mande o comprovante do Pix.</p>
+      </li>
+      <li>
+        <div class="icone" aria-hidden="true">3</div>
+        <h3>Faça o check-in</h3>
+        <p>30 minutos antes do início, clique em <b>Check-in</b>. Quem não fizer leva W.O.</p>
+      </li>
+      <li>
+        <div class="icone" aria-hidden="true">4</div>
+        <h3>Jogue e mande o print</h3>
+        <p>Cada partida tem um tópico privado: combinem a sala, joguem e mandem o print do placar.</p>
+      </li>
     </ol>
+  </section>
+
+  <section id="duvidas" class="secao">
+    <h2 class="titulo"><span>06</span>Dúvidas</h2>
+    <div class="faq">
+      <details>
+        <summary>Como recebo o prêmio?</summary>
+        <p>O prêmio é pago no Pix em até 48 horas depois da final, com o comprovante postado no Discord.</p>
+      </details>
+      <details>
+        <summary>Preciso pagar alguma coisa?</summary>
+        <p>Depende do campeonato: o valor da inscrição aparece em cada um. Tem campeonato grátis também. O Pix é feito só dentro do canal privado da sua inscrição no Discord. Nunca pagamos ou cobramos por fora.</p>
+      </details>
+      <details>
+        <summary>E se o outro time mentir o resultado?</summary>
+        <p>O resultado só vale com print, e o time adversário pode contestar. A Staff analisa e decide. Resultado falso dá desclassificação e banimento dos próximos campeonatos.</p>
+      </details>
+      <details>
+        <summary>Não tenho dupla. E agora?</summary>
+        <p>Procure uma no canal #procuro-dupla do Discord.</p>
+      </details>
+      <details>
+        <summary>Sou menor de idade, posso jogar?</summary>
+        <p>Pode, com autorização do responsável. Se o campeonato for pago, o Pix deve sair da conta dele.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Seu time está pronto?</h2>
+    <p>Os campeonatos são anunciados primeiro no Discord.</p>
+    <a class="btn btn-primario" data-discord href="https://discord.gg/Mc5SYcfcFZ" rel="noopener noreferrer" target="_blank">Entrar no Discord da Coxstaa</a>
   </section>
 </main>
 
 <footer class="rodape">
-  <p>Horários de Brasília · <span id="atualizado"></span></p>
-  <p>A Coxstaa Community não tem relação oficial com os criadores do just volleyball.</p>
+  <div>
+    <a class="marca pequena" href="#inicio"><img src="icon.svg" alt="" width="24" height="24"><span>COXSTAA <em>COMMUNITY</em></span></a>
+    <p>Horários de Brasília · <span id="atualizado"></span></p>
+  </div>
+  <p class="legal">A Coxstaa Community não tem relação oficial com os criadores do just volleyball.</p>
 </footer>
 </body>
 </html>
